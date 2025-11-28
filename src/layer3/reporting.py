@@ -3,9 +3,6 @@ import uuid
 from datetime import datetime
 
 def generate_stix_report(input_text, integrity_score, risk_index, viral_potential):
-    """
-    Generates a simplified STIX 2.1 JSON report.
-    """
     report_id = f"report--{uuid.uuid4()}"
     indicator_id = f"indicator--{uuid.uuid4()}"
     
@@ -31,7 +28,7 @@ def generate_stix_report(input_text, integrity_score, risk_index, viral_potentia
                 "modified": datetime.utcnow().isoformat() + "Z",
                 "name": "High Risk AI Content",
                 "description": "Content detected as likely AI-generated with high viral potential.",
-                "pattern": f"[file:content = '{input_text[:50]}...']", # Simplified pattern
+                "pattern": f"[file:content = '{input_text[:50]}...']", 
                 "pattern_type": "stix",
                 "valid_from": datetime.utcnow().isoformat() + "Z",
                 "labels": ["malicious-activity"],
